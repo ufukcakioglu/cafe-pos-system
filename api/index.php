@@ -62,19 +62,19 @@ try {
             
             $input = json_decode(file_get_contents('php://input'), true);
             
-            if (!$input || !isset($input['table_number']) || !isset($input['items'])) {
+            if (!$input || !isset($input['table_id']) || !isset($input['items'])) {
                 sendResponse(false, null, 'Eksik veri');
             }
             
             $order = new Order($db);
-            $order->table_number = $input['table_number'];
+            $order->table_number = $input['table_id']; // table_id'yi table_number olarak kullan
             $order->customer_name = $input['customer_name'] ?? '';
             $order->status = 'pending';
             
             // Toplam tutarı hesapla
             $total = 0;
             foreach ($input['items'] as $item) {
-                $total += $item['total_price'];
+                $total += $item['price'] * $item['quantity'];
             }
             $order->total_amount = $total;
             
@@ -85,10 +85,10 @@ try {
                 $orderItem = new OrderItem($db);
                 foreach ($input['items'] as $item) {
                     $orderItem->order_id = $order_id;
-                    $orderItem->menu_item_id = $item['menu_item_id'];
+                    $orderItem->menu_item_id = $item['id']; // Frontend'den gelen id'yi kullan
                     $orderItem->quantity = $item['quantity'];
-                    $orderItem->unit_price = $item['unit_price'];
-                    $orderItem->total_price = $item['total_price'];
+                    $orderItem->unit_price = $item['price'];
+                    $orderItem->total_price = $item['price'] * $item['quantity'];
                     $orderItem->notes = $item['notes'] ?? '';
                     $orderItem->create();
                 }

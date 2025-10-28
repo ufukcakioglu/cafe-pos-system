@@ -1,29 +1,5 @@
-<!DOCTYPE html>
-<html lang="tr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Raporlar - Kafe POS Sistemi</title>
-    <link rel="stylesheet" href="assets/css/style.css">
-</head>
-<body>
-    <!-- Header -->
-    <header class="header">
-        <div class="header-content">
-            <div class="logo">☕ Kafe POS</div>
-            <nav>
-                <ul class="nav-menu">
-                    <li><a href="?page=dashboard">Dashboard</a></li>
-                    <li><a href="?page=orders">Siparişler</a></li>
-                    <li><a href="?page=menu">Menü</a></li>
-                    <li><a href="?page=reports">Raporlar</a></li>
-                </ul>
-            </nav>
-        </div>
-    </header>
-
-    <!-- Main Content -->
-    <div class="container">
+<!-- Main Content -->
+<div class="container">
         <!-- Rapor Filtreleri -->
         <div class="card">
             <div class="card-header">
@@ -180,7 +156,6 @@
         </div>
     </div>
 
-    <script src="assets/js/app.js"></script>
     <script>
         // Raporlar sayfası özel fonksiyonları
         document.addEventListener('DOMContentLoaded', function() {
@@ -372,7 +347,5 @@
                 padding: 0;
             }
         }
-    </style>
-</body>
-</html>
+</style>
 

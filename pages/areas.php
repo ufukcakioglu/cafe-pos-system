@@ -1,10 +1,3 @@
-<!DOCTYPE html>
-<html lang="tr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bölge Yönetimi - Kafe POS Sistemi</title>
-    <link rel="stylesheet" href="assets/css/style.css">
     <style>
         .areas-grid {
             display: grid;
@@ -101,27 +94,9 @@
             color: #333;
         }
     </style>
-</head>
-<body>
-    <!-- Header -->
-    <header class="header">
-        <div class="header-content">
-            <div class="logo">☕ Kafe POS</div>
-            <nav>
-                <ul class="nav-menu">
-                    <li><a href="?page=dashboard">Dashboard</a></li>
-                    <li><a href="?page=orders">Siparişler</a></li>
-                    <li><a href="?page=menu">Menü</a></li>
-                    <li><a href="?page=reports">Raporlar</a></li>
-                    <li><a href="?page=areas" class="active">Bölgeler</a></li>
-                    <li><a href="?page=tables">Masalar</a></li>
-                </ul>
-            </nav>
-        </div>
-    </header>
 
-    <!-- Main Content -->
-    <div class="container">
+<!-- Main Content -->
+<div class="container">
         <div class="card">
             <div class="card-header">
                 <h2 class="card-title">Bölge Yönetimi</h2>
@@ -317,6 +292,4 @@
                 alert('Bölge silinemedi!');
             }
         }
-    </script>
-</body>
-</html>
+</script>

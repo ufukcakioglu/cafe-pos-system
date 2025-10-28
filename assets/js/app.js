@@ -15,6 +15,7 @@ document.addEventListener('DOMContentLoaded', function() {
     initializeApp();
     loadMenuItems();
     setupEventListeners();
+    initializeSidebar();
 });
 
 // Uygulamayı başlat
@@ -278,6 +279,61 @@ function setupEventListeners() {
         }
     });
 }
+
+// Sidebar fonksiyonları
+function initializeSidebar() {
+    // Aktif sayfa linkini vurgula
+    const currentPage = window.location.search.split('page=')[1] || 'dashboard';
+    const navLinks = document.querySelectorAll('.nav-link');
+    navLinks.forEach(link => {
+        if (link.getAttribute('href') && link.getAttribute('href').includes(currentPage)) {
+            link.classList.add('active');
+        }
+    });
+    
+    // Submenu toggle fonksiyonları
+    const submenuItems = document.querySelectorAll('.has-submenu');
+    submenuItems.forEach(item => {
+        const link = item.querySelector('.nav-link');
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            // Submenu açma/kapama işlemi burada yapılabilir
+            console.log('Submenu clicked:', this.querySelector('.nav-text').textContent);
+        });
+    });
+}
+
+// Sidebar açma/kapama
+function toggleSidebar() {
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('sidebar-overlay');
+    const toggle = document.querySelector('.sidebar-toggle');
+    const body = document.body;
+    
+    if (sidebar.classList.contains('open')) {
+        // Sidebar'ı kapat
+        sidebar.classList.remove('open');
+        overlay.classList.remove('show');
+        toggle.classList.remove('open');
+        body.classList.remove('sidebar-open');
+    } else {
+        // Sidebar'ı aç
+        sidebar.classList.add('open');
+        overlay.classList.add('show');
+        toggle.classList.add('open');
+        body.classList.add('sidebar-open');
+    }
+}
+
+// ESC tuşu ile sidebar kapatma
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+        const sidebar = document.getElementById('sidebar');
+        if (sidebar && sidebar.classList.contains('open')) {
+            toggleSidebar();
+        }
+    }
+});
 
 // Siparişleri yükle
 async function loadOrders() {

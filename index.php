@@ -21,6 +21,27 @@ require_once 'config/config.php';
 // Router basit yönlendirme
 $page = $_GET['page'] ?? 'dashboard';
 
+// Sayfa başlıkları
+$page_titles = [
+    'dashboard' => 'Dashboard - Kafe POS',
+    'orders' => 'Siparişler - Kafe POS',
+    'menu' => 'Menü - Kafe POS',
+    'reports' => 'Raporlar - Kafe POS',
+    'areas' => 'Alanlar - Kafe POS',
+    'tables' => 'Masalar - Kafe POS'
+];
+
+$page_title = $page_titles[$page] ?? 'Kafe POS Sistemi';
+
+// API istekleri için ayrı işlem
+if ($page === 'api') {
+    include 'api/index.php';
+    exit;
+}
+
+// İçerik yakalama
+ob_start();
+
 switch ($page) {
     case 'dashboard':
         include 'pages/dashboard.php';
@@ -40,12 +61,14 @@ switch ($page) {
     case 'tables':
         include 'pages/tables.php';
         break;
-    case 'api':
-        include 'api/index.php';
-        break;
     default:
         include 'pages/dashboard.php';
         break;
 }
+
+$content = ob_get_clean();
+
+// Layout'u dahil et
+include 'includes/layout.php';
 ?>
 
